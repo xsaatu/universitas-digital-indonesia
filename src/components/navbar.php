@@ -1,14 +1,15 @@
 <link rel="stylesheet" href="assets/css/navbar.css">
 
 <?php
-    require_once __DIR__ . '../../../config.php';
+    require_once dirname(__DIR__) . '../../config/env.php';
 ?>
 
 <nav class="navbar">
     <div class="container">
         <div class="row" style="margin: 0;">
             <div class="col">
-                <img src="assets/image/logo-bsi.png" alt="Logo Universitas">
+                <img src="assets/image/Logo-UDI-v2.png" class="logo1" alt="Logo Universitas">
+                <img src="assets/image/Logo-UDI.png" class="logo2" alt="Logo Universitas">
             </div>
 
             <div class="col">
@@ -18,13 +19,12 @@
         </div>
         <div class="nav-menu">
             <ul class="menu" id="menu">
-                <li><a href="<?= $_ENV['BASE_URL'] ?>/pages/home.php">Beranda</a></li>
-                <li><a href="/universitas/pages/fakultas.php">Fakultas</a></li>
-                <li><a href="/universitas/pages/berita.php">Berita</a></li>
-                <li><a href="/universitas/pages/agenda.php">Agenda</a></li>
-                <li><a href="/universitas/pages/fasilitas.php">Fasilitas</a></li>
+                <li><a href="<?= $_ENV['BASE_URL'] . "/index.php" ?>">Beranda</a></li>
+                <li><a href="<?= $_ENV['BASE_URL'] . "/src/pages/fakultas.php" ?>">Fakultas</a></li>
+                <li><a href="<?= $_ENV['BASE_URL'] . "/src/pages/fasilitas.php" ?>">Fasilitas</a></li>
+                <li><a href="<?= $_ENV['BASE_URL'] . "/src/pages/berita.php" ?>">Berita</a></li>
             </ul>
-        </div>
+        </div>    
         <div class="button" id="hamburger">
             <span>&#9776;</span>
         </div>

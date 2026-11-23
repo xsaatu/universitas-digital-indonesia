@@ -1,7 +1,5 @@
 @import url('https://fonts.googleapis.com/css?family=Poppins|Plus+Jakarta+Sans');
 
-
-
 .navbar {
     position: fixed;
     top: 0;
@@ -19,12 +17,12 @@
     box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
 }
 
-.container {
+.navbar .container {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    max-width: 1600px;
-    margin: auto;
+    max-width: 1200px;
+    /* margin: auto; */
 }
 
 .row {
@@ -36,9 +34,13 @@
 }
 
 .col img {
-    width: 55px;
+    width: 85px;
     height: auto;
-    display: block;
+    /* display: block; */
+}
+
+.logo2 {
+    display: none;
 }
 
 .col .nama {
@@ -85,9 +87,15 @@
     cursor: pointer;
 }
 
+/* ============================================ MEDIA QUERES (Responsive) ============================================= */
+/*  ****************************************************************************************************************** */
 
 /* Responsive laptop */
 @media screen and (max-width: 1280px) {
+
+    .container {
+        margin: auto;
+    }
 
     .nav-menu {
         padding-left: 30%;
@@ -118,12 +126,24 @@
         width: 45px;
     }
 
+    .logo1 {
+        display: none;
+    }
+
+    .logo2 {
+        display: block;
+        width: 100px;
+        height: auto;
+    }
+
     .col .nama {
-        font-size: 14px;
+        /* font-size: 14px; */
+        display: none;
     }
 
     .col .slogan {
-        font-size: 10px;
+        /* font-size: 10px; */
+        display: none;
     }
 
     .button {

@@ -1,10 +1,12 @@
 @import url('https://fonts.googleapis.com/css?family=Poppins');
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,800;1,800&display=swap');
 
 /* AWAL HERO */
 .hero {
     width: 100%;
     height: 100vh;
     background-image: url("../image/kampus-hero.png");
+    background-color: #F8FAFC;
     background-repeat: no-repeat;
     background-size: 100%;
 }
@@ -16,41 +18,351 @@
     margin-left: 5rem;
 }
 
-.hero-content.row {
-    margin: 2rem;
+/* AWAL CARD */
+
+.hero-content .card {
+    background-color: #F4F7FB;
+    width: 470px;
+    height: 250px;
+    margin-top: -135px;
+    margin-left: -20px;
+    align-content: center;
+    padding: 35px;
+    border-radius: 20px;
+    box-shadow:  2px 0px 3px white;
 }
 
-.col .text-hero {
-    font-size: 5rem;
-    font-weight: 800;
+.hero-badge {
+    padding: 8px;
+    color: #2D83E8;
+    background-color: #2d84e85d;
+    border-radius: 20px;
     font-family: 'Poppins', sans-serif;
-    line-height: 1.1;
-    color: white;
+    font-weight: bold;
 }
 
-.info-daftar {
+.hero-content .card-body {
+    display: grid;
+    row-gap: 35px;
+}
+
+
+.text-hero {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 32px;
+    color: #111314;
+}
+
+.text-hero2 {
+    margin-top: 5px;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 16px;
+    line-height: 1.5;
+    color: #718096;
+}
+
+.btn-hero {
     width: 25px;
     height: 50px;
-    background-color: #FCBB24;
+    background-color: #2D83E8;
     border-radius: 15px;
-    padding: 15px;
-    font-size: large;
+    padding: 10px;
+    font-family: sans-serif;
+    font-size: medium;
     font-weight: bold;
-    color: #02429D;
+    color: white;
     text-decoration: none;
 }
+
+/* AKHIR CARD */
+
+.stats-kampus {
+    position: absolute;
+    bottom: 55px; 
+    left: 0;
+    width: 100%;
+    z-index: 10;
+    display: flex;
+    justify-content: center;
+}
+
+.stats-container {
+    display: flex; 
+    justify-content: space-between; 
+    align-items: center;
+    background: #fff;
+    border: 1px solid #e0e0e0;
+    border-radius: 12px;
+    padding: 30px 20px;
+    width: 90%; 
+    box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.1); 
+}
+
+/* Item Statistik */
+.stat-item {
+    flex: 1; /* Membagi rata lebar kolom */
+    text-align: center;
+    padding: 0 15px;
+    position: relative; /* Untuk membuat garis pemisah */
+}
+
+/* Membuat Garis Pemisah (Vertical Divider) */
+.stat-item:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    right: 0;
+    top: 20%;
+    height: 60%;
+    width: 1px;
+    background-color: #e0e0e0;
+}
+
+/* Angka */
+.stat-number {
+    display: block;
+    font-size: 28px;
+    font-weight: bold;
+    color: #0f62ac; /* Warna biru sesuai gambar */
+    margin-bottom: 8px;
+}
+
+/* Label Teks */
+.stat-label {
+    font-size: 14px;
+    color: #666;
+}
+
 /* AKHIR HERO */
 
-
-.fakultas {
+/* AWAL AKADEMIK */
+.akademik {
     height: 100vh;
-    background-color: #02429D;
+    background-color: #F1F5F9;
+    padding-top: 50px;
 }
 
-.fakultas .row {
-    background-color: white;
-    margin-left: 50%;
+.aka-container {
+    height: 100vh;
+    background-color: #F8FAFC;
+    padding: 0% 10%;
+    display: grid;
+    justify-content: center;
 }
-.fakultas .col {
-    margin-left: 50%;
+
+.aka-container .row {
+    justify-content: center;
+}
+
+.aka-container .col-judul {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: x-large;
+    margin-bottom: -50px;
+}
+
+.aka-container .col-card {
+    background-color: #FFF;
+    text-align: center;
+    padding: 50px;
+    border-radius: 10%;
+    display: grid;
+    row-gap: 10px;
+}
+
+.aka-container .col-card span {
+    background-color: #FFF;
+    width: 100px;
+    height: 100px;
+    font-size: xx-large;
+    margin: -125px 0px 25px 0px; /* top | right | bottom | left */
+    padding: 5px;
+    border-radius: 50%;
+    display: grid;
+    justify-self: center;
+    align-items: center;
+    box-shadow: 0px 4px 8px black;
+}
+
+.aka-container .col-card .invers {
+    background-color: #FFF;
+    width: 100px;
+    height: 100px;
+    font-size: xx-large;
+    margin: -125px 0px 25px 0px; /* top | right | bottom | left */
+    padding: 5px;
+    border-radius: 50%;
+    rotate: 180deg;
+    display: grid;
+    justify-self: center;
+    align-items: center;
+    box-shadow: 0px -4px 8px black;
+}
+
+.aka-container .col-card h2 {
+    font-family: 'Poppins', sans-serif;
+    padding: 10px 0px;
+}
+
+.aka-container .col-card p {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 14px;
+}
+
+/* AKHIR AKADEMIK */
+
+/* AWAL CERITA */
+
+.cerita {
+    height: 100vh;
+    background-color: #FFF;
+    padding-top: 50px;
+}
+
+.cerita .container {
+    height: 100vh;
+    background-color: #F0F9FF;
+    padding: 0% 7%;
+    display: grid;
+    justify-content: center;
+}
+
+.cerita .row {
+    justify-content: center;
+}
+
+.cerita .col-judul {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 20px;
+    margin-bottom: -85px;
+}
+
+.carousel-container {
+    position: relative;
+    width: 100%;
+    max-width: 1200px;
+    margin: auto;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.carousel-wrapper {
+    width: 100%;
+    overflow: hidden;
+    padding: 20px 10px;
+}
+
+.carousel-track {
+    display: flex;
+    gap: 20px;
+    transition: transform 0.5s ease;
+}
+
+.col-card {
+    background-color: #FFF;
+    text-align: center;
+    padding: 75px 15px;
+    border-radius: 5%;
+    display: grid;
+    row-gap: 20px;
+    box-shadow: 0 2px 4px black;
+    flex: 0 0 calc((100% - 40px) / 3);
+    box-sizing: border-box;
+    min-width: 0;
+}
+
+/* Button */
+.carousel-btn {
+    flex-shrink: 0;
+    width: 42px;
+    height: 42px;
+    border: none;
+    border-radius: 50%;
+    background: #0284c7;
+    color: white;
+    font-size: 18px;
+    cursor: pointer;
+    transition: 0.3s;
+    z-index: 2;
+}
+
+.cerita .col-card span{
+    width: 100px;
+    height: 100px;
+    margin-top: -20px;
+    border-radius: 50%;
+    overflow: hidden;
+    justify-self: center;
+}
+
+.cerita .col-card h2 {
+    font-family: 'Poppins', sans-serif;
+}
+.cerita .col-card h3 {
+    font-family: 'Poppins', sans-serif;
+    margin-top: -20px;
+    margin-bottom: 25px;
+}
+
+.cerita .col-card p {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 12px;
+    font-style: italic;
+}
+
+.carousel-btn:hover {
+    background: #0369a1;
+}
+
+.carousel-btn:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .col-card {
+        flex: 0 0 calc((100% - 20px) / 2);
+    }
+}
+
+@media (max-width: 480px) {
+    .col-card {
+        flex: 0 0 100%;
+    }
+}
+
+
+/* AKHIR CERITA */
+
+/* ============================================ MEDIA QUERES (Responsive) ============================================= */
+/*  ****************************************************************************************************************** */
+
+@media screen and (max-width: 1080px) {
+    
+    /* Hero */
+    .hero-content .card {
+        width: 300px;
+        margin-left: 0px;
+        margin-top: -125px;
+        padding: 25px;
+
+    }
+
+    .hero-content .card-body {
+        row-gap: 25px;
+    }
+
+    .text-hero{
+        font-size: x-large;
+    }
+
+
+}
+
+@media screen and (max-width: 959px) {
+
+}
+
+@media screen and (max-width: 768px) {
+    
 }
