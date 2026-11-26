@@ -1,6 +1,13 @@
 @import url('https://fonts.googleapis.com/css?family=Poppins');
 @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,800;1,800&display=swap');
 
+/* Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
 /* AWAL HERO */
 .hero {
     width: 100%;
@@ -23,7 +30,7 @@
 .hero-content .card {
     background-color: #F4F7FB;
     width: 470px;
-    height: 250px;
+    height: 300px;
     margin-top: -135px;
     margin-left: -20px;
     align-content: center;
@@ -214,6 +221,7 @@
 .cerita {
     height: 100vh;
     background-color: #FFF;
+    margin-bottom: 75px;
     padding-top: 50px;
 }
 

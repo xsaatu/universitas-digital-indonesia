@@ -1,0 +1,501 @@
+@import url('https://fonts.googleapis.com/css?family=Poppins');
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,800;1,800&display=swap');
+
+/* Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* AWAL KOMPONEN (dipakai di beberapa bagian) */
+.label {
+    font-family: 'Poppins', sans-serif;
+    font-size: 13px;
+    font-weight: bold;
+    color: #2D83E8;
+}
+
+/* Garis kecil di depan label */
+.label::before {
+    content: "";
+    display: inline-block;
+    width: 30px;
+    height: 3px;
+    margin-right: 10px;
+    vertical-align: middle;
+    background-color: #2D83E8;
+}
+
+.col-teks {
+    display: grid;
+    row-gap: 20px;
+    justify-items: start;
+}
+
+.col-teks h1 {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 38px;
+    line-height: 1.2;
+    color: #0B2A55;
+}
+
+.col-teks h1 span {
+    color: #2D83E8;
+}
+
+.col-teks p {
+    font-family: 'Poppins', sans-serif;
+    font-size: 15px;
+    line-height: 1.6;
+    color: #4A5568;
+}
+
+.col-gambar {
+    height: 300px;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.col-gambar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.btn-garis {
+    display: inline-block;
+    padding: 10px 25px;
+    border: 2px solid #2D83E8;
+    border-radius: 15px;
+    font-family: sans-serif;
+    font-size: medium;
+    font-weight: bold;
+    color: #0B2A55;
+    text-decoration: none;
+}
+
+.btn-putih {
+    display: inline-block;
+    padding: 12px 25px;
+    background-color: #FFF;
+    border-radius: 15px;
+    font-family: sans-serif;
+    font-size: medium;
+    font-weight: bold;
+    color: #0B2A55;
+    text-decoration: none;
+}
+/* AKHIR KOMPONEN */
+
+/* AWAL HERO */
+.hero {
+    width: 100%;
+    height: 100vh;
+    background-image: linear-gradient(to right, #0B2A55 40%, rgba(11, 42, 85, 0.2)), url("../image/fakultas/udi-hero-kampus-polos.png");
+    background-color: #0B2A55;
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: right;
+}
+
+.hero-content {
+    width: 55%;
+    height: 100%;
+    display: grid;
+    align-content: center;
+    row-gap: 25px;
+    margin-left: 5rem;
+}
+
+.hero-badge {
+    padding: 8px 15px;
+    color: #3DC3FF;
+    background-color: #3dc3ff33;
+    border-radius: 20px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.text-hero {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 45px;
+    line-height: 1.2;
+    color: #FFF;
+}
+
+.text-hero span {
+    color: #3DC3FF;
+}
+
+.text-hero2 {
+    margin-top: 15px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 16px;
+    font-weight: normal;
+    line-height: 1.5;
+    color: #E2E8F0;
+}
+
+.btn-hero {
+    display: inline-block;
+    padding: 12px 25px;
+    background-color: #2D83E8;
+    border-radius: 15px;
+    font-family: sans-serif;
+    font-size: medium;
+    font-weight: bold;
+    color: white;
+    text-decoration: none;
+}
+
+.stats-kampus {
+    margin-top: 20px;
+}
+
+.stats-container {
+    display: flex;
+    align-items: center;
+}
+
+/* Item Statistik */
+.stat-item {
+    display: flex;
+    align-items: center;
+    column-gap: 10px;
+    padding: 0px 30px;
+    position: relative; /* Untuk membuat garis pemisah */
+}
+
+.stat-item:first-child {
+    padding-left: 0px;
+}
+
+/* Membuat Garis Pemisah (Vertical Divider) */
+.stat-item:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    right: 0;
+    top: 10%;
+    height: 80%;
+    width: 1px;
+    background-color: #ffffff55;
+}
+
+.stat-icon {
+    font-size: 24px;
+}
+
+.stat-number {
+    display: block;
+    font-family: 'Poppins', sans-serif;
+    font-size: 18px;
+    font-weight: bold;
+    color: #FFF;
+}
+
+.stat-label {
+    font-family: 'Poppins', sans-serif;
+    font-size: 12px;
+    color: #CBD5E1;
+}
+/* AKHIR HERO */
+
+/* AWAL TENTANG & KEHIDUPAN */
+.tentang,
+.kehidupan {
+    height: 80vh;
+    background-color: #FFF;
+    display: grid;
+    align-items: center;
+}
+
+.tentang-container,
+.kehidupan-container {
+    padding: 0% 10%;
+    display: flex;
+    align-items: center;
+    column-gap: 60px;
+}
+
+.tentang-container .col-teks,
+.kehidupan-container .col-teks,
+.tentang-container .col-gambar,
+.kehidupan-container .col-gambar {
+    flex: 1;
+}
+/* AKHIR TENTANG & KEHIDUPAN */
+
+/* AWAL FAKULTAS */
+.fakultas {
+    background-color: #F0F9FF;
+    padding: 80px 0px;
+}
+
+.fak-container {
+    padding: 0% 10%;
+    display: grid;
+    row-gap: 40px;
+}
+
+.fak-container .col-judul {
+    text-align: center;
+    display: grid;
+    row-gap: 10px;
+}
+
+.fak-container .col-judul h1 {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 34px;
+    color: #0B2A55;
+}
+
+.fak-container .col-judul p {
+    font-family: 'Poppins', sans-serif;
+    font-size: 15px;
+    color: #4A5568;
+}
+
+/* Grid 2 kolom: card 1 setinggi 2 baris, card 4 selebar 2 kolom */
+.fak-container .row-card {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    gap: 20px;
+}
+
+.fak-container .card-1 {
+    grid-row: 1 / span 2;
+}
+
+.fak-container .card-4 {
+    grid-column: 1 / span 2;
+}
+
+.fak-container .col-card {
+    min-height: 150px;
+    background-color: #FFF;
+    border-radius: 15px;
+    overflow: hidden;
+    display: flex;
+    box-shadow: 0px 2px 6px #00000033;
+}
+
+.fak-container .card-gambar {
+    width: 40%;
+    flex-shrink: 0;
+    position: relative;
+}
+
+.fak-container .card-1 .card-gambar {
+    width: 50%;
+}
+
+.fak-container .card-gambar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Kotak nomor 01, 02, 03, 04 */
+.fak-container .nomor {
+    width: 38px;
+    height: 38px;
+    position: absolute;
+    left: 12px;
+    bottom: 12px;
+    display: grid;
+    justify-items: center;
+    align-items: center;
+    background-color: #2D83E8;
+    border-radius: 10px;
+    font-family: 'Poppins', sans-serif;
+    font-weight: bold;
+    color: #FFF;
+}
+
+.fak-container .card-isi {
+    padding: 25px;
+    display: grid;
+    align-content: center;
+    row-gap: 8px;
+}
+
+.fak-container .kategori {
+    font-family: 'Poppins', sans-serif;
+    font-size: 11px;
+    font-weight: bold;
+    color: #2D83E8;
+}
+
+.fak-container .card-isi h2 {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 18px;
+    color: #111314;
+}
+
+.fak-container .card-1 .card-isi h2 {
+    font-size: 24px;
+}
+
+.fak-container .card-isi p {
+    font-family: 'Poppins', sans-serif;
+    font-size: 12px;
+    line-height: 1.5;
+    color: #718096;
+}
+
+.fak-container .card-isi a {
+    font-family: 'Poppins', sans-serif;
+    font-size: 13px;
+    font-weight: bold;
+    color: #2D83E8;
+    text-decoration: none;
+}
+/* AKHIR FAKULTAS */
+
+/* AWAL DAFTAR */
+.daftar {
+    padding: 0px 5% 60px 5%;
+    background-color: #FFF;
+}
+
+.daftar-container {
+    padding: 50px 5%;
+    background-color: #0B2A55;
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    column-gap: 40px;
+}
+
+.daftar .label {
+    color: #3DC3FF;
+}
+
+.daftar .label::before {
+    background-color: #3DC3FF;
+}
+
+.daftar .col-teks h1 {
+    font-size: 30px;
+    color: #FFF;
+}
+
+.daftar .col-teks h1 span {
+    color: #3DC3FF;
+}
+
+.daftar .col-teks p {
+    font-size: 13px;
+    color: #E2E8F0;
+}
+/* AKHIR DAFTAR */
+
+/* ============================================ MEDIA QUERIES (Responsive) ============================================ */
+/*  ****************************************************************************************************************** */
+
+@media screen and (max-width: 1080px) {
+
+    /* Hero */
+    .hero-content {
+        width: 70%;
+        margin-left: 3rem;
+    }
+
+    .text-hero {
+        font-size: 36px;
+    }
+
+    /* Tentang, Kehidupan, Fakultas */
+    .tentang-container,
+    .kehidupan-container,
+    .fak-container {
+        padding: 0% 5%;
+    }
+
+    .col-teks h1 {
+        font-size: 30px;
+    }
+
+}
+
+@media screen and (max-width: 768px) {
+
+    /* Hero */
+    .hero {
+        height: auto;
+        padding: 120px 0px 60px 0px;
+    }
+
+    .hero-content {
+        width: 90%;
+        height: auto;
+        margin: 0px auto;
+    }
+
+    .text-hero {
+        font-size: 30px;
+    }
+
+    .stats-container {
+        flex-wrap: wrap;
+        row-gap: 20px;
+    }
+
+    /* Tentang & Kehidupan */
+    .tentang,
+    .kehidupan {
+        height: auto;
+        padding: 60px 0px;
+    }
+
+    .tentang-container,
+    .kehidupan-container,
+    .daftar-container {
+        flex-direction: column;
+        align-items: flex-start;
+        row-gap: 30px;
+    }
+
+    .tentang-container .col-teks,
+    .kehidupan-container .col-teks,
+    .tentang-container .col-gambar,
+    .kehidupan-container .col-gambar {
+        flex: none;
+    }
+
+    .col-gambar {
+        width: 100%;
+    }
+
+    /* Fakultas */
+    .fak-container .row-card {
+        grid-template-columns: 1fr;
+    }
+
+    .fak-container .card-1 {
+        grid-row: auto;
+    }
+
+    .fak-container .card-4 {
+        grid-column: auto;
+    }
+
+    .fak-container .col-card {
+        flex-direction: column;
+    }
+
+    .fak-container .card-gambar,
+    .fak-container .card-1 .card-gambar {
+        width: 100%;
+        height: 180px;
+    }
+
+    /* Daftar */
+    .daftar-container {
+        padding: 40px 30px;
+    }
+
+}
