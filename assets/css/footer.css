@@ -83,28 +83,18 @@
     height: 200px;
     margin-top: -10px;
 }
-/* RESPONSIVE */
-@media (max-width: 600px) {
-    .footer {
-        padding: 30px 24px;
-    }
 
+/* ============================================ MEDIA QUERIES (Responsive) ============================================ */
+/*  ****************************************************************************************************************** */
+
+@media screen and (max-width: 768px) {
     .footer-container {
-        grid-template-columns: repeat(2, 1fr);
-        gap: 35px 20px;
+        display: grid;
+        row-gap: 20px;
     }
 
-    .footer-column:last-child {
-        grid-column: 1 / -1;
-    }
-}
-
-@media (max-width: 380px) {
-    .footer-container {
-        grid-template-columns: 1fr;
-    }
-
-    .footer-column:last-child {
-        grid-column: auto;
+    .footer-column img {
+        display: block;
+        justify-self: center;
     }
 }
