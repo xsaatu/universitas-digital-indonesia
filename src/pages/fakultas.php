@@ -1,5 +1,5 @@
 <?php
-    require_once dirname(__DIR__) . "../../config/env.php";
+    require_once dirname(__DIR__, 2) . '/config/env.php';
 ?>
 
 <!DOCTYPE html>
@@ -8,8 +8,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Fakultas</title>
-    <link rel="stylesheet" href="<?= $_ENV['BASE_URL'] ?> /assets/css/fakultas.css">
-    <link rel="icon" type="image/png" href="<?= $_ENV['BASE_URL'] ?> /assets/image/Logo-UDI.png">
+    <link rel="stylesheet" href="<?= rtrim($_ENV['BASE_URL'] ?? '', '/') ?>/assets/css/fakultas.css">
+    <link rel="icon" type="image/png" href="<?= rtrim($_ENV['BASE_URL'] ?? '', '/') ?>/assets/image/Logo-UDI.png">
 </head>
 <body>
     <?php
@@ -76,7 +76,7 @@
                 <a href="#" class="btn-garis">Kenali Lebih Lanjut ➜</a>
             </div>
             <div class="col-gambar">
-                <img src="<?= $_ENV['BASE_URL'] ?> /assets/image/fakultas/02-mahasiswa-kolaborasi.jpg" alt="mahasiswa">
+                <img src="<?= rtrim($_ENV['BASE_URL'] ?? '', '/') ?>/assets/image/fakultas/02-mahasiswa-kolaborasi.jpg" alt="mahasiswa">
             </div>
         </div>
     </section>
@@ -96,7 +96,7 @@
 
                 <div class="col-card card-1">
                     <div class="card-gambar">
-                        <img src="<?= $_ENV['BASE_URL'] ?> /assets/image/fakultas/03-fakultas-teknologi-informasi.jpg" alt="image">
+                        <img src="<?= rtrim($_ENV['BASE_URL'] ?? '', '/') ?>/assets/image/fakultas/03-fakultas-teknologi-informasi.jpg" alt="image">
                         <span class="nomor">01</span>
                     </div>
                     <div class="card-isi">
@@ -109,7 +109,7 @@
 
                 <div class="col-card card-2">
                     <div class="card-gambar">
-                        <img src="<?= $_ENV['BASE_URL'] ?> /assets/image/fakultas/04-fakultas-ekonomi-bisnis.jpg" alt="image">
+                        <img src="<?= rtrim($_ENV['BASE_URL'] ?? '', '/') ?>/assets/image/fakultas/04-fakultas-ekonomi-bisnis.jpg" alt="image">
                         <span class="nomor">02</span>
                     </div>
                     <div class="card-isi">
@@ -122,7 +122,7 @@
 
                 <div class="col-card card-3">
                     <div class="card-gambar">
-                        <img src="<?= $_ENV['BASE_URL'] ?> /assets/image/fakultas/05-fakultas-teknik.jpg" alt="image">
+                        <img src="<?= rtrim($_ENV['BASE_URL'] ?? '', '/') ?>/assets/image/fakultas/05-fakultas-teknik.jpg" alt="image">
                         <span class="nomor">03</span>
                     </div>
                     <div class="card-isi">
@@ -135,7 +135,7 @@
 
                 <div class="col-card card-4">
                     <div class="card-gambar">
-                        <img src="<?= $_ENV['BASE_URL'] ?> /assets/image/fakultas/06-fakultas-ilmu-komunikasi.jpg" alt="image">
+                        <img src="<?= rtrim($_ENV['BASE_URL'] ?? '', '/') ?>/assets/image/fakultas/06-fakultas-ilmu-komunikasi.jpg" alt="image">
                         <span class="nomor">04</span>
                     </div>
                     <div class="card-isi">
@@ -155,7 +155,7 @@
     <section class="kehidupan">
         <div class="kehidupan-container">
             <div class="col-gambar">
-                <img src="<?= $_ENV['BASE_URL'] ?> /assets/image/fakultas/07-kehidupan-akademik.jpg" alt="kehidupan kampus">
+                <img src="<?= rtrim($_ENV['BASE_URL'] ?? '', '/') ?>/assets/image/fakultas/07-kehidupan-akademik.jpg" alt="kehidupan kampus">
             </div>
             <div class="col-teks">
                 <span class="label">KEHIDUPAN AKADEMIK</span>
