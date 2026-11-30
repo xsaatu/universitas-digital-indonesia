@@ -1,5 +1,5 @@
 <?php
-    require_once dirname(__DIR__) . "../../config/env.php";
+    require_once dirname(__DIR__, 2) . '/config/env.php';
 
     $data_card = array(
         ["image" => "kelas.jpg", "icon" => "🎓", "judul" => "Ruang Kuliah Modern", "text" => "Ruang kuliah yang nyaman dengan fasilitas multimedia."],
@@ -26,8 +26,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Fasilitas</title>
-    <link rel="stylesheet" href="<?= $_ENV['BASE_URL'] ?> /assets/css/fasilitas.css">
-    <link rel="icon" type="image/png" href="<?= $_ENV['BASE_URL'] ?> /assets/image/Logo-UDI.png">
+    <link rel="stylesheet" href="<?= rtrim($_ENV['BASE_URL'] ?? '', '/') ?>/assets/css/fasilitas.css">
+    <link rel="icon" type="image/png" href="<?= rtrim($_ENV['BASE_URL'] ?? '', '/') ?>/assets/image/Logo-UDI.png">
 </head>
 <body>
     <?php
