@@ -1,5 +1,5 @@
 <?php
-    require_once dirname(__DIR__) . "../../config/env.php";
+    require_once dirname(__DIR__, 2) . '/config/env.php';
 ?>
 
 <!DOCTYPE html>
@@ -8,8 +8,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Homepage</title>
-    <link rel="stylesheet" href="<?= $_ENV['BASE_URL'] ?> /assets/css/home.css">
-    <link rel="icon" type="image/png" href="<?= $_ENV['BASE_URL'] ?> /assets/image/Logo-UDI.png">
+    <link rel="stylesheet" href="<?= rtrim($_ENV['BASE_URL'] ?? '', '/') ?>/assets/css/home.css">
+    <link rel="icon" type="image/png" href="<?= rtrim($_ENV['BASE_URL'] ?? '', '/') ?>/assets/image/Logo-UDI.png">
 </head>
 <body>
     <?php
@@ -71,7 +71,7 @@
         <div class="aka-container">
             <div class="row">
                 <div class="col-judul">
-                    <h1>Universitas Digital Indonesia</>
+                    <h1>Universitas Digital Indonesia</h1>
                 </div>
             </div>
             <div class="row">
@@ -113,28 +113,28 @@
                     <div class="carousel-wrapper">
                         <div class="carousel-track" id="carouselTrack">
                             <div class="col-card">
-                                <span><img src="<?= $_ENV['BASE_URL'] ?> /assets/image/cassanova.png" width="100" alt="image"></span>
+                                <span><img src="<?= rtrim($_ENV['BASE_URL'] ?? '', '/') ?>/assets/image/cassanova.png" width="100" alt="image"></span>
                                 <h2>Cassanova Yuna</h2>
                                 <h3>Alumni</h3>
                                 <p>"Lorem ipsum dolor sit amet consectetur, adipisicing elit. Quod totam vel at eveniet fuga ipsam laborum."</p>
                             </div>
 
                             <div class="col-card">
-                                <span><img src="<?= $_ENV['BASE_URL'] ?> /assets/image/cassanova.png" width="100" alt="image"></span>
+                                <span><img src="<?= rtrim($_ENV['BASE_URL'] ?? '', '/') ?>/assets/image/cassanova.png" width="100" alt="image"></span>
                                 <h2>Cassanova Yuna</h2>
                                 <h3>Dosen</h3>
                                 <p>"Lorem ipsum dolor sit amet consectetur, adipisicing elit. Quod totam vel at eveniet fuga ipsam laborum."</p>
                             </div>
 
                             <div class="col-card">
-                                <span><img src="<?= $_ENV['BASE_URL'] ?> /assets/image/cassanova.png" width="100" alt="image"></span>
+                                <span><img src="<?= rtrim($_ENV['BASE_URL'] ?? '', '/') ?>/assets/image/cassanova.png" width="100" alt="image"></span>
                                 <h2>Cassanova Yuna</h2>
                                 <h3>Orang Tua</h3>
                                 <p>"Lorem ipsum dolor sit amet consectetur, adipisicing elit. Quod totam vel at eveniet fuga ipsam laborum."</p>
                             </div>
 
                             <div class="col-card">
-                                <span><img src="<?= $_ENV['BASE_URL'] ?> /assets/image/cassanova.png" width="100" alt="image"></span>
+                                <span><img src="<?= rtrim($_ENV['BASE_URL'] ?? '', '/') ?>/assets/image/cassanova.png" width="100" alt="image"></span>
                                 <h2>Cassanova Yuna</h2>
                                 <h3>Orang Tua</h3>
                                 <p>"Lorem ipsum dolor sit amet consectetur, adipisicing elit. Quod totam vel at eveniet fuga ipsam laborum."</p>
@@ -155,6 +155,6 @@
     <!-- FOOTER -->
      <?php require_once dirname(__DIR__) . "/components/footer.php"; ?>
 
-    <script src="<?= $_ENV['BASE_URL'] ?> /assets/js/home.js"></script>
+    <script src="<?= rtrim($_ENV['BASE_URL'] ?? '', '/') ?>/assets/js/home.js"></script>
 </body>
 </html>
