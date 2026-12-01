@@ -11,6 +11,9 @@ foreach ([
     'Program Studi' => 'program_studi',
     'Mata Kuliah' => 'mata_kuliah',
     'Jadwal Kuliah' => 'jadwal_kuliah',
+    'Tahun Akademik' => 'tahun_akademik',
+    'KRS' => 'krs',
+    'Nilai' => 'nilai',
 ] as $label => $table) {
     $counts[$label] = (int) $pdo->query("SELECT COUNT(*) FROM `$table`")->fetchColumn();
 }
@@ -32,6 +35,6 @@ small{color:#64748b}
 <section class="grid">
 <?php foreach ($counts as $label => $count): ?><article class="card"><small><?= htmlspecialchars($label, ENT_QUOTES, 'UTF-8') ?></small><div class="number"><?= number_format($count, 0, ',', '.') ?></div></article><?php endforeach; ?>
 </section>
-<div class="links"><a href="fakultas/index.php">Kelola Fakultas</a><a href="../index.php">Lihat Website</a><a href="login.php">Halaman Login</a></div>
-<p><small>Modul pengelolaan data (CRUD) akan ditambahkan pada tahap berikutnya.</small></p>
+<div class="links"><a href="fakultas/index.php">Kelola Fakultas</a><a href="program_studi/index.php">Kelola Program Studi</a><a href="mahasiswa/index.php">Kelola Mahasiswa</a><a href="dosen/index.php">Kelola Dosen</a><a href="mata_kuliah/index.php">Kelola Mata Kuliah</a><a href="jadwal/index.php">Kelola Jadwal Kuliah</a><a href="tahun_akademik/index.php">Kelola Tahun Akademik</a><a href="krs/index.php">Kelola KRS</a><a href="nilai/index.php">Kelola Nilai</a><a href="transkrip/index.php">Transkrip Nilai</a><a href="khs/index.php">Kartu Hasil Studi (KHS)</a><a href="akun_mahasiswa/index.php">Akun Portal Mahasiswa</a><a href="../mahasiswa/login.php">Portal Mahasiswa</a><a href="../index.php">Lihat Website</a><a href="login.php">Halaman Login</a></div>
+<p><small>Kelola data akademik melalui menu di atas.</small></p>
 </main></body></html>

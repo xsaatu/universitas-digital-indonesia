@@ -1,0 +1,13 @@
+PANDUAN FITUR PORTAL MAHASISWA
+
+1. Backup folder UNIVERSITAS lama.
+2. Ekstrak ZIP ini dan salin folder UNIVERSITAS ke C:\xampp\htdocs\ (Replace file lama).
+3. Buka phpMyAdmin: http://localhost/phpmyadmin
+4. Pilih database db_universitas.
+5. Buka tab Import, pilih file migration_akun_mahasiswa.sql dari folder UNIVERSITAS, lalu klik Import/Go.
+   Migration ini hanya membuat tabel akun_mahasiswa; tidak menghapus data lama.
+6. Login admin seperti biasa: http://localhost/UNIVERSITAS/admin/login.php
+7. Dari dashboard pilih "Akun Portal Mahasiswa". Pilih mahasiswa, buat password minimal 8 karakter, lalu simpan.
+8. Mahasiswa login melalui http://localhost/UNIVERSITAS/mahasiswa/login.php menggunakan NIM dan password tersebut.
+
+Portal mahasiswa saat ini menyediakan tampilan baca untuk Profil, KRS, KHS, dan Transkrip. Pengisian atau perubahan KRS tetap dilakukan oleh admin pada tahap ini.
