@@ -12,6 +12,9 @@ foreach ([
     'Program Studi' => 'program_studi',
     'Mata Kuliah' => 'mata_kuliah',
     'Jadwal Kuliah' => 'jadwal_kuliah',
+    'Tahun Akademik' => 'tahun_akademik',
+    'KRS' => 'krs',
+    'Nilai' => 'nilai',
 ] as $label => $table) {
     $counts[$label] = (int) $pdo->query("SELECT COUNT(*) FROM `$table`")->fetchColumn();
 }
