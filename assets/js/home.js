@@ -6,8 +6,7 @@ const nextBtn = document.getElementById('next');
 let currentIndex = 0;
 
 function getVisibleCards() {
-    if (window.innerWidth <= 480) return 1;
-    if (window.innerWidth <= 768) return 2;
+    if (window.innerWidth <= 768) return 1;
     return 3;
 }
 

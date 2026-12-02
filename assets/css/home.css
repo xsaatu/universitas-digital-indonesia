@@ -12,7 +12,7 @@
 .hero {
     width: 100%;
     height: 100vh;
-    background-image: url("../image/kampus-hero.png");
+    background-image: url("../image/oxford.jpg");
     background-color: #F8FAFC;
     background-repeat: no-repeat;
     background-size: 100%;
@@ -326,51 +326,193 @@
     cursor: not-allowed;
 }
 
-/* Responsive */
-@media (max-width: 768px) {
-    .col-card {
-        flex: 0 0 calc((100% - 20px) / 2);
-    }
-}
-
-@media (max-width: 480px) {
-    .col-card {
-        flex: 0 0 100%;
-    }
-}
-
-
 /* AKHIR CERITA */
 
 /* ============================================ MEDIA QUERES (Responsive) ============================================= */
 /*  ****************************************************************************************************************** */
 
+/* ---------- Tablet landscape & laptop kecil ---------- */
 @media screen and (max-width: 1080px) {
-    
+
     /* Hero */
+    .hero {
+        background-size: cover;
+        background-position: center;
+    }
+
+    .hero-content {
+        margin-left: 3rem;
+    }
+
     .hero-content .card {
-        width: 300px;
+        width: 380px;
+        height: auto;
         margin-left: 0px;
         margin-top: -125px;
         padding: 25px;
-
     }
 
     .hero-content .card-body {
         row-gap: 25px;
     }
 
-    .text-hero{
-        font-size: x-large;
+    .text-hero {
+        font-size: 28px;
     }
 
+    .stats-container {
+        padding: 25px 10px;
+    }
+
+    .stat-number {
+        font-size: 24px;
+    }
+
+    .stat-label {
+        font-size: 13px;
+    }
+
+    /* Akademik */
+    .aka-container {
+        padding: 0% 5%;
+    }
+
+    .aka-container .col-card {
+        padding: 40px 20px;
+    }
+
+    .aka-container .col-card h2 {
+        font-size: 20px;
+    }
+
+    .aka-container .col-card p {
+        font-size: 13px;
+    }
 
 }
 
-@media screen and (max-width: 959px) {
-
-}
-
+/* ---------- Tablet portrait & HP ---------- */
 @media screen and (max-width: 768px) {
-    
+
+    /* Hero */
+    .hero {
+        height: auto;
+        min-height: 100vh;
+        padding: 100px 0px 40px 0px; /* ruang untuk navbar */
+    }
+
+    .hero-content {
+        width: 90%;
+        height: auto;
+        margin: 0px auto;
+        row-gap: 30px;
+    }
+
+    .hero-content .card {
+        width: 100%;
+        margin-top: 0px;
+    }
+
+    .text-hero2 {
+        font-size: 14px;
+    }
+
+    /* Statistik jadi 2 kolom x 2 baris, tidak lagi menempel di bawah layar */
+    .stats-kampus {
+        position: static;
+    }
+
+    .stats-container {
+        width: 100%;
+        padding: 20px 10px;
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        row-gap: 20px;
+    }
+
+    .stat-item:nth-child(2)::after {
+        display: none;
+    }
+
+    .stat-number {
+        font-size: 22px;
+        margin-bottom: 4px;
+    }
+
+    .stat-label {
+        font-size: 12px;
+    }
+
+    /* Akademik */
+    .akademik {
+        height: auto;
+        padding-top: 30px;
+    }
+
+    .aka-container {
+        height: auto;
+        padding: 50px 5% 80px 5%;
+        grid-template-columns: minmax(0, 1fr);
+        row-gap: 20px;
+    }
+
+    .aka-container .col-judul {
+        margin-bottom: 0px;
+        text-align: center;
+    }
+
+    .aka-container .col-judul h1 {
+        font-size: 30px;
+    }
+
+    /* Kartu jadi 1 kolom (ditumpuk ke bawah) */
+    .aka-container .row {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        row-gap: 110px;
+    }
+
+    /* Ruang untuk ikon kartu pertama yang menonjol ke atas */
+    .aka-container .row + .row {
+        padding-top: 90px;
+    }
+
+    .aka-container .col-card {
+        width: 100%;
+        max-width: 450px;
+        justify-self: center;
+    }
+
+    /* Cerita */
+    .cerita {
+        height: auto;
+        margin-bottom: 40px;
+        padding-top: 30px;
+    }
+
+    .cerita .container {
+        height: auto;
+        padding: 50px 3% 60px 3%;
+        row-gap: 20px;
+    }
+
+    .cerita .col-judul {
+        margin-bottom: 0px;
+    }
+
+    .carousel-container {
+        max-width: 768px;
+        gap: 8px;
+    }
+
+    .carousel-wrapper {
+        padding: 20px 5px;
+    }
+
+    .carousel-btn {
+        width: 34px;
+        height: 34px;
+        font-size: 14px;
+    }
+
 }

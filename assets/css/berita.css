@@ -1,0 +1,234 @@
+@import url('https://fonts.googleapis.com/css?family=Poppins');
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,800;1,800&display=swap');
+
+/* Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* AWAL HERO */
+.hero {
+    width: 100%;
+    height: 60vh;
+    min-height: 380px;
+    background-image: linear-gradient(to right, #F8FAFC 25%, rgba(248, 250, 252, 0.1)), url("../image/fasilitas/hero.jpg");
+    background-color: #F8FAFC;
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: right;
+}
+
+.hero-content {
+    width: 55%;
+    height: 100%;
+    display: grid;
+    align-content: center;
+    row-gap: 25px;
+    margin-left: 4rem;
+}
+
+.text-hero {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 70px;
+    line-height: 1.2;
+    color: #0B2A55;
+}
+
+.text-hero2 {
+    margin-top: 15px;
+    inline-size: 30ch;
+    font-family: 'Poppins', sans-serif;
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 1.5;
+    color: #111314;
+}
+
+/* AKHIR HERO */
+
+/* AWAL BERITA */
+.berita {
+    background-color: #FFF;
+    padding: 50px 0px 30px 0px;
+}
+
+.berita-container {
+    padding: 0% 3%;
+    display: grid;
+    grid-row: 2;
+    row-gap: 50px;
+}
+
+.berita-container .row-bar {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+}
+
+.category-badge {
+    margin-right: 5px;
+    padding: 8px 15px;
+    color: #0B2A55;
+    background-color: #F8FAFC;
+    border-radius: 20px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 12px;
+    font-weight: bold;
+    border: none;
+}
+
+.active {
+    color: #FFF;
+    background-color: #0B2A55;
+}
+
+#search {
+    display: block;
+    width: 200px;
+    background-color: #F8FAFC;
+    padding: 10px;
+    border: none;
+    border-radius: 100px;
+    box-shadow: 0 0px 3px black;
+    justify-self: end;
+}
+
+#search:focus {
+    outline: none;
+}
+
+/* Grid 3 kolom x 2 baris */
+.berita-container .row-card {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.berita-container .col-card {
+    background-color: #FFF;
+    border: 1px solid #E2E8F0;
+    border-radius: 15px;
+    overflow: hidden;
+    display: grid;
+    grid-template-rows: auto 1fr;
+    box-shadow: 0px 2px 6px #00000014;
+}
+
+.berita-container .card-gambar {
+    height: 180px;
+    position: relative; /* Untuk label kategori */
+}
+
+.berita-container .card-gambar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.berita-container .card-isi {
+    padding: 18px 15px;
+    display: grid;
+    grid-template-rows: auto auto auto 1fr;
+    row-gap: 10px;
+}
+
+.berita-container .card-tanggal {
+    font-family: 'Poppins', sans-serif;
+    font-size: 12px;
+    color: #4A5568;
+}
+
+.berita-container .card-isi h2 {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 16px;
+    line-height: 1.4;
+    color: #111314;
+}
+
+.berita-container .card-isi p {
+    font-family: 'Poppins', sans-serif;
+    font-size: 13px;
+    line-height: 1.5;
+    color: #718096;
+    /* Teks dipotong jadi 2 baris, sisanya jadi titik-titik */
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+/* Link "Baca Selengkapnya" selalu di bagian bawah kartu */
+.berita-container .btn-baca {
+    align-self: end;
+    justify-self: start;
+    font-family: 'Poppins', sans-serif;
+    font-size: 13px;
+    font-weight: bold;
+    color: #2D83E8;
+    text-decoration: none;
+}
+/* AKHIR BERITA */
+
+/* ============================================ MEDIA QUERIES (Responsive) ============================================ */
+/*  ****************************************************************************************************************** */
+
+@media screen and (max-width: 1080px) {
+
+    /* Hero */
+    .hero-content {
+        width: 70%;
+        margin-left: 3rem;
+    }
+
+    .text-hero {
+        font-size: 46px;
+    }
+
+    /* Berita jadi 2 kolom */
+    .berita-container .row-card {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+}
+
+@media screen and (max-width: 768px) {
+
+    /* Hero */
+    .hero {
+        height: auto;
+        padding: 120px 0px 60px 0px;
+    }
+
+    .hero-content {
+        width: 90%;
+        height: auto;
+        margin: 0px auto;
+    }
+
+    .text-hero {
+        font-size: 36px;
+    }
+
+    .text-hero2 {
+        font-size: 15px;
+    }
+
+    .berita-container .row-bar {
+        display: flex;
+        flex-direction: column-reverse;
+        row-gap: 20px;
+    }
+
+    #search {
+        display: block;
+        justify-self: start;
+    }
+
+    /* Berita jadi 1 kolom */
+    .berita-container .row-card {
+        grid-template-columns: 1fr;
+    }
+
+}
