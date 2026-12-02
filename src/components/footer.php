@@ -1,4 +1,4 @@
-<link rel="stylesheet" href="<?= rtrim($_ENV['BASE_URL'] ?? '', '/') ?>/assets/css/footer.css">
+<link rel="stylesheet" href="<?= $_ENV['BASE_URL'] ?>/assets/css/footer.css">
 
 <?php
     require_once dirname(__DIR__, 2) . '/config/env.php';
@@ -80,7 +80,7 @@
 
         <!-- Logo -->
         <div class="footer-column">
-            <img src="<?= rtrim($_ENV['BASE_URL'] ?? '', '/') ?>/assets/image/Logo-UDI.png" alt="logo-udi">
+            <img src="<?= $_ENV['BASE_URL'] ?>/assets/image/Logo-UDI.png" alt="logo-udi">
         </div>
         
 
