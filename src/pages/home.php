@@ -1,5 +1,24 @@
 <?php
-    require_once dirname(__DIR__, 2) . '/config/env.php';
+    require_once dirname(__DIR__) . '../../config/env.php';
+    require_once dirname(__DIR__) . '../../config/database.php';
+
+    // Mengambil semua data statistik
+    $stmt_statistik = $pdo->query("SELECT * FROM statistik ORDER BY id DESC LIMIT 1");
+    $data_statistik = $stmt_statistik->fetch(PDO::FETCH_ASSOC);
+
+    $stmt_cerita = $pdo->query("SELECT * FROM cerita ORDER BY id DESC");
+    $data_cerita = $stmt_cerita->fetchAll(PDO::FETCH_OBJ);
+
+    // Penanganan jika DB kosong
+    if (!$data_statistik) {
+        $data_statistik = [
+            'jumlah_fakultas' => 0,
+            'jumlah_prodi' => 0,
+            'jumlah_mahasiswa' => 0,
+            'jumlah_dosen' => 0
+        ];
+    }
+
 ?>
 
 <!DOCTYPE html>
@@ -42,22 +61,22 @@
             <div class="stats-kampus">
                 <div class="stats-container">
                     <div class="stat-item">
-                        <span class="stat-number">12</span>
+                        <span class="stat-number"><?= htmlspecialchars($data_statistik['jumlah_fakultas']) ?></span>
                         <span class="stat-label">Fakultas</span>
                     </div>
 
                     <div class="stat-item">
-                        <span class="stat-number">20</span>
+                        <span class="stat-number"><?= htmlspecialchars($data_statistik['jumlah_prodi']) ?></span>
                         <span class="stat-label">Program Studi</span>
                     </div>
 
                     <div class="stat-item">
-                        <span class="stat-number">8.500+</span>
+                        <span class="stat-number"><?= htmlspecialchars($data_statistik['jumlah_mahasiswa']) ?>+</span>
                         <span class="stat-label">Mahasiswa Aktif</span>
                     </div>
 
                     <div class="stat-item">
-                        <span class="stat-number">450+</span>
+                        <span class="stat-number"><?= htmlspecialchars($data_statistik['jumlah_dosen']) ?>+</span>
                         <span class="stat-label">Dosen & Profesional</span>
                     </div>
                 </div>
@@ -112,34 +131,26 @@
 
                     <div class="carousel-wrapper">
                         <div class="carousel-track" id="carouselTrack">
-                            <div class="col-card">
-                                <span><img src="<?= $_ENV['BASE_URL'] ?>/assets/image/cassanova.png" width="100" alt="image"></span>
-                                <h2>Cassanova Yuna</h2>
-                                <h3>Alumni</h3>
-                                <p>"Lorem ipsum dolor sit amet consectetur, adipisicing elit. Quod totam vel at eveniet fuga ipsam laborum."</p>
-                            </div>
+                            <?php if (!empty($data_cerita)) { ?>
 
-                            <div class="col-card">
-                                <span><img src="<?= $_ENV['BASE_URL'] ?>/assets/image/cassanova.png" width="100" alt="image"></span>
-                                <h2>Cassanova Yuna</h2>
-                                <h3>Dosen</h3>
-                                <p>"Lorem ipsum dolor sit amet consectetur, adipisicing elit. Quod totam vel at eveniet fuga ipsam laborum."</p>
-                            </div>
+                                <?php 
+                                    foreach ($data_cerita as $data) {
+                                ?>
+                                <div class="col-card">
+                                    <span><img src="<?= $_ENV['BASE_URL'] . '/uploads/cerita/' . $data->foto ?>" width="100" alt="image"></span>
+                                    <h2><?= $data->nama ?></h2>
+                                    <h3><?= $data->jabatan ?></h3>
+                                    <p>"<?= $data->pesan ?>"</p>
+                                </div>
+                                <?php } ?>
 
-                            <div class="col-card">
-                                <span><img src="<?= $_ENV['BASE_URL'] ?>/assets/image/cassanova.png" width="100" alt="image"></span>
-                                <h2>Cassanova Yuna</h2>
-                                <h3>Orang Tua</h3>
-                                <p>"Lorem ipsum dolor sit amet consectetur, adipisicing elit. Quod totam vel at eveniet fuga ipsam laborum."</p>
-                            </div>
+                            <?php } else { ?>
 
-                            <div class="col-card">
-                                <span><img src="<?= $_ENV['BASE_URL'] ?>/assets/image/cassanova.png" width="100" alt="image"></span>
-                                <h2>Cassanova Yuna</h2>
-                                <h3>Orang Tua</h3>
-                                <p>"Lorem ipsum dolor sit amet consectetur, adipisicing elit. Quod totam vel at eveniet fuga ipsam laborum."</p>
-                            </div>
-
+                                <div class="col-empty">
+                                    <h2>Belum Ada Cerita</h2>
+                                    <p>Belum ada cerita yang ditampilkan saat ini.</p>
+                                </div>
+                            <?php } ?>
                         </div>
                     </div>
 

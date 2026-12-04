@@ -1,7 +1,7 @@
 <link rel="stylesheet" href="<?= $_ENV['BASE_URL'] ?>/assets/css/footer.css">
 
 <?php
-    require_once dirname(__DIR__, 2) . '/config/env.php';
+    require_once dirname(__DIR__) . '../../config/env.php';
 ?>
 
 <footer class="footer">
@@ -11,10 +11,11 @@
         <div class="footer-column">
             <h4>NAVIGATE</h4>
             <ul>
-                <li><a href="<?php $_ENV['BASE_URL'] . "/index.php" ?>">Home</a></li>
-                <li><a href="<?php $_ENV['BASE_URL'] . "/src/pages/fakultas.php" ?>">Fakultas</a></li>
-                <li><a href="<?php $_ENV['BASE_URL'] . "/src/pages/fasilitas.php" ?>">Fasilitas</a></li>
-                <li><a href="<?php $_ENV['BASE_URL'] . "/src/pages/berita.php" ?>">Berita</a></li>
+                <li><a href="<?= $_ENV['BASE_URL'] . "/index.php" ?>">Home</a></li>
+                <li><a href="<?= $_ENV['BASE_URL'] . "/src/pages/fakultas.php" ?>">Fakultas</a></li>
+                <li><a href="<?= $_ENV['BASE_URL'] . "/src/pages/fasilitas.php" ?>">Fasilitas</a></li>
+                <li><a href="<?= $_ENV['BASE_URL'] . "/src/pages/berita.php" ?>">Berita</a></li>
+                <li><a href="<?= $_ENV['BASE_URL'] . "/admin/dashboard.php" ?>">Admin</a></li>
             </ul>
         </div>
 

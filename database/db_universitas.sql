@@ -1,143 +1,116 @@
--- Database Sistem Informasi Akademik Universitas
--- Import file ini melalui phpMyAdmin (tab Import).
--- Akun admin dibuat melalui halaman setup admin yang akan disiapkan pada tahap berikutnya.
+-- phpMyAdmin SQL Dump
+-- version 5.2.1
+-- https://www.phpmyadmin.net/
+--
+-- Host: 127.0.0.1
+-- Waktu pembuatan: 04 Des 2026 pada 19.01
+-- Versi server: 10.4.32-MariaDB
+-- Versi PHP: 8.2.12
 
-CREATE DATABASE IF NOT EXISTS db_universitas
-  CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
-USE db_universitas;
+SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
+START TRANSACTION;
+SET time_zone = "+00:00";
 
-CREATE TABLE admin (
-  id_admin INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
-  nama VARCHAR(100) NOT NULL,
-  username VARCHAR(50) NOT NULL UNIQUE,
-  password_hash VARCHAR(255) NOT NULL,
-  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
-) ENGINE=InnoDB;
 
-CREATE TABLE fakultas (
-  id_fakultas INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
-  kode_fakultas VARCHAR(10) NOT NULL UNIQUE,
-  nama_fakultas VARCHAR(120) NOT NULL,
-  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
-) ENGINE=InnoDB;
+/*!40101 SET @OLD_CHARACTER_SET_CLIENT=@@CHARACTER_SET_CLIENT */;
+/*!40101 SET @OLD_CHARACTER_SET_RESULTS=@@CHARACTER_SET_RESULTS */;
+/*!40101 SET @OLD_COLLATION_CONNECTION=@@COLLATION_CONNECTION */;
+/*!40101 SET NAMES utf8mb4 */;
 
-CREATE TABLE program_studi (
-  id_prodi INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
-  id_fakultas INT UNSIGNED NOT NULL,
-  kode_prodi VARCHAR(15) NOT NULL UNIQUE,
-  nama_prodi VARCHAR(120) NOT NULL,
-  jenjang ENUM('D3','D4','S1','S2','S3') NOT NULL DEFAULT 'S1',
-  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-  CONSTRAINT fk_prodi_fakultas FOREIGN KEY (id_fakultas)
-    REFERENCES fakultas(id_fakultas)
-    ON UPDATE CASCADE ON DELETE RESTRICT
-) ENGINE=InnoDB;
+--
+-- Database: `db_universitas`
+--
 
-CREATE TABLE dosen (
-  id_dosen INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
-  nidn VARCHAR(20) NOT NULL UNIQUE,
-  nama_dosen VARCHAR(120) NOT NULL,
-  email VARCHAR(120) UNIQUE,
-  no_telepon VARCHAR(25),
-  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
-) ENGINE=InnoDB;
+-- --------------------------------------------------------
 
-CREATE TABLE mahasiswa (
-  id_mahasiswa INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
-  nim VARCHAR(25) NOT NULL UNIQUE,
-  id_prodi INT UNSIGNED NOT NULL,
-  nama_mahasiswa VARCHAR(120) NOT NULL,
-  jenis_kelamin ENUM('L','P'),
-  tanggal_lahir DATE,
-  email VARCHAR(120) UNIQUE,
-  angkatan YEAR NOT NULL,
-  status ENUM('Aktif','Cuti','Lulus','Nonaktif') NOT NULL DEFAULT 'Aktif',
-  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-  CONSTRAINT fk_mahasiswa_prodi FOREIGN KEY (id_prodi)
-    REFERENCES program_studi(id_prodi)
-    ON UPDATE CASCADE ON DELETE RESTRICT
-) ENGINE=InnoDB;
+--
+-- Struktur dari tabel `admin`
+--
 
-CREATE TABLE mata_kuliah (
-  id_mk INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
-  id_prodi INT UNSIGNED NOT NULL,
-  kode_mk VARCHAR(20) NOT NULL UNIQUE,
-  nama_mk VARCHAR(120) NOT NULL,
-  sks TINYINT UNSIGNED NOT NULL,
-  semester TINYINT UNSIGNED NOT NULL,
-  CONSTRAINT fk_mk_prodi FOREIGN KEY (id_prodi)
-    REFERENCES program_studi(id_prodi)
-    ON UPDATE CASCADE ON DELETE RESTRICT,
-  CONSTRAINT chk_mk_sks CHECK (sks BETWEEN 1 AND 6),
-  CONSTRAINT chk_mk_semester CHECK (semester BETWEEN 1 AND 14)
-) ENGINE=InnoDB;
+CREATE TABLE `admin` (
+  `id_admin` int(10) UNSIGNED NOT NULL,
+  `nama` varchar(100) NOT NULL,
+  `username` varchar(50) NOT NULL,
+  `password_hash` varchar(255) NOT NULL,
+  `created_at` timestamp NOT NULL DEFAULT current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
-CREATE TABLE tahun_akademik (
-  id_tahun_akademik INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
-  tahun VARCHAR(9) NOT NULL,
-  semester ENUM('Ganjil','Genap','Pendek') NOT NULL,
-  tanggal_mulai DATE,
-  tanggal_selesai DATE,
-  status ENUM('Aktif','Tidak Aktif') NOT NULL DEFAULT 'Tidak Aktif',
-  UNIQUE KEY uq_tahun_semester (tahun, semester)
-) ENGINE=InnoDB;
+-- --------------------------------------------------------
 
-CREATE TABLE jadwal_kuliah (
-  id_jadwal INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
-  id_mk INT UNSIGNED NOT NULL,
-  id_dosen INT UNSIGNED NOT NULL,
-  id_tahun_akademik INT UNSIGNED NOT NULL,
-  hari ENUM('Senin','Selasa','Rabu','Kamis','Jumat','Sabtu') NOT NULL,
-  jam_mulai TIME NOT NULL,
-  jam_selesai TIME NOT NULL,
-  ruang VARCHAR(30),
-  CONSTRAINT fk_jadwal_mk FOREIGN KEY (id_mk)
-    REFERENCES mata_kuliah(id_mk)
-    ON UPDATE CASCADE ON DELETE RESTRICT,
-  CONSTRAINT fk_jadwal_dosen FOREIGN KEY (id_dosen)
-    REFERENCES dosen(id_dosen)
-    ON UPDATE CASCADE ON DELETE RESTRICT,
-  CONSTRAINT fk_jadwal_tahun FOREIGN KEY (id_tahun_akademik)
-    REFERENCES tahun_akademik(id_tahun_akademik)
-    ON UPDATE CASCADE ON DELETE RESTRICT
-) ENGINE=InnoDB;
+--
+-- Struktur dari tabel `cerita`
+--
 
-CREATE TABLE krs (
-  id_krs INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
-  id_mahasiswa INT UNSIGNED NOT NULL,
-  id_tahun_akademik INT UNSIGNED NOT NULL,
-  tanggal_pengisian DATE NOT NULL,
-  status ENUM('Draft','Diajukan','Disetujui','Ditolak') NOT NULL DEFAULT 'Draft',
-  UNIQUE KEY uq_krs_mahasiswa_periode (id_mahasiswa, id_tahun_akademik),
-  CONSTRAINT fk_krs_mahasiswa FOREIGN KEY (id_mahasiswa)
-    REFERENCES mahasiswa(id_mahasiswa)
-    ON UPDATE CASCADE ON DELETE RESTRICT,
-  CONSTRAINT fk_krs_tahun FOREIGN KEY (id_tahun_akademik)
-    REFERENCES tahun_akademik(id_tahun_akademik)
-    ON UPDATE CASCADE ON DELETE RESTRICT
-) ENGINE=InnoDB;
+CREATE TABLE `cerita` (
+  `id` int(11) NOT NULL,
+  `foto` varchar(255) NOT NULL,
+  `nama` varchar(100) NOT NULL,
+  `jabatan` varchar(50) NOT NULL,
+  `pesan` text NOT NULL,
+  `created_at` timestamp NOT NULL DEFAULT current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
-CREATE TABLE krs_detail (
-  id_krs_detail INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
-  id_krs INT UNSIGNED NOT NULL,
-  id_jadwal INT UNSIGNED NOT NULL,
-  UNIQUE KEY uq_krs_jadwal (id_krs, id_jadwal),
-  CONSTRAINT fk_detail_krs FOREIGN KEY (id_krs)
-    REFERENCES krs(id_krs)
-    ON UPDATE CASCADE ON DELETE CASCADE,
-  CONSTRAINT fk_detail_jadwal FOREIGN KEY (id_jadwal)
-    REFERENCES jadwal_kuliah(id_jadwal)
-    ON UPDATE CASCADE ON DELETE RESTRICT
-) ENGINE=InnoDB;
+-- --------------------------------------------------------
 
-CREATE TABLE nilai (
-  id_nilai INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
-  id_krs_detail INT UNSIGNED NOT NULL UNIQUE,
-  nilai_angka DECIMAL(5,2),
-  nilai_huruf ENUM('A','A-','B+','B','B-','C+','C','D','E'),
-  updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
-  CONSTRAINT fk_nilai_krs_detail FOREIGN KEY (id_krs_detail)
-    REFERENCES krs_detail(id_krs_detail)
-    ON UPDATE CASCADE ON DELETE CASCADE,
-  CONSTRAINT chk_nilai_angka CHECK (nilai_angka IS NULL OR nilai_angka BETWEEN 0 AND 100)
-) ENGINE=InnoDB;
+--
+-- Struktur dari tabel `statistik`
+--
+
+CREATE TABLE `statistik` (
+  `id` int(11) NOT NULL,
+  `jumlah_fakultas` varchar(100) NOT NULL,
+  `jumlah_prodi` varchar(100) NOT NULL,
+  `jumlah_mahasiswa` varchar(100) NOT NULL,
+  `jumlah_dosen` varchar(100) NOT NULL,
+  `created_at` timestamp NOT NULL DEFAULT current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+--
+-- Indexes for dumped tables
+--
+
+--
+-- Indeks untuk tabel `admin`
+--
+ALTER TABLE `admin`
+  ADD PRIMARY KEY (`id_admin`),
+  ADD UNIQUE KEY `username` (`username`);
+
+--
+-- Indeks untuk tabel `cerita`
+--
+ALTER TABLE `cerita`
+  ADD PRIMARY KEY (`id`);
+
+--
+-- Indeks untuk tabel `statistik`
+--
+ALTER TABLE `statistik`
+  ADD PRIMARY KEY (`id`);
+
+--
+-- AUTO_INCREMENT untuk tabel yang dibuang
+--
+
+--
+-- AUTO_INCREMENT untuk tabel `admin`
+--
+ALTER TABLE `admin`
+  MODIFY `id_admin` int(10) UNSIGNED NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT untuk tabel `cerita`
+--
+ALTER TABLE `cerita`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT untuk tabel `statistik`
+--
+ALTER TABLE `statistik`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
+COMMIT;
+
+/*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
+/*!40101 SET CHARACTER_SET_RESULTS=@OLD_CHARACTER_SET_RESULTS */;
+/*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;

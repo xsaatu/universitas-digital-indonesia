@@ -6,8 +6,8 @@ require_once dirname(__DIR__) . '/config/env.php';
 
 $counts = [];
 foreach ([
-    'Fakultas' => 'fakultas',
-    'Program Studi' => 'program_studi',
+    'Statistik' => 'statistik',
+    'Cerita' => 'cerita',
 
 ] as $label => $table) {
     $counts[$label] = (int) $pdo->query("SELECT COUNT(*) FROM `$table`")->fetchColumn();
@@ -22,6 +22,7 @@ foreach ([
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Dashboard Admin - UDI</title>
     <link rel="stylesheet" href="<?= $_ENV['BASE_URL'] ?> /assets/css/admin/dashboard.css">
+    <link rel="icon" type="image/png" href="<?= $_ENV['BASE_URL'] ?>/assets/image/Logo-UDI.png">
 </head>
 
 <body>
@@ -55,7 +56,9 @@ foreach ([
         </section>
 
         <div class="links">
-            <a href="fakultas/index.php">Kelola Fakultas</a>
+            <!-- <a href="fakultas/index.php">Kelola Fakultas</a> -->
+            <a href="homepage/statistik.php">Kelola Statistik</a>
+            <a href="homepage/cerita.php">Kelola Cerita</a>
 
             <a href="../index.php">Lihat Website</a>
 

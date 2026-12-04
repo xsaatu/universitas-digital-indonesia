@@ -293,6 +293,13 @@
     z-index: 2;
 }
 
+.col-empty {
+    display: block;
+    justify-content: center;
+    text-align: center;
+    font-family: 'Poppins', sans-serif;
+}
+
 .cerita .col-card span{
     width: 100px;
     height: 100px;

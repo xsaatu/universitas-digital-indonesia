@@ -240,7 +240,6 @@
 }
 
 .fak-container .col-judul {
-    text-align: center;
     display: grid;
     row-gap: 10px;
 }

@@ -1,5 +1,17 @@
 <?php
-    require_once dirname(__DIR__, 2) . '/config/env.php';
+    require_once dirname(__DIR__) . '/../config/env.php';
+    require_once dirname(__DIR__) . '/../config/database.php';
+
+    $stmt = $pdo->query("SELECT * FROM statistik ORDER BY id DESC LIMIT 1");
+    $data = $stmt->fetch(PDO::FETCH_OBJ);
+
+    // Penanganan jika DB kosong
+    if (!$data) {
+        $data = (object) [
+            'jumlah_fakultas' => 0,
+            'jumlah_mahasiswa' => 0,
+        ];
+    }
 ?>
 
 <!DOCTYPE html>
@@ -40,7 +52,7 @@
                     <div class="stat-item">
                         <span class="stat-icon">🎓</span>
                         <div>
-                            <span class="stat-number">4</span>
+                            <span class="stat-number"><?= htmlspecialchars($data->jumlah_fakultas) ?></span>
                             <span class="stat-label">Fakultas</span>
                         </div>
                     </div>
@@ -48,7 +60,7 @@
                     <div class="stat-item">
                         <span class="stat-icon">👥</span>
                         <div>
-                            <span class="stat-number">10K+</span>
+                            <span class="stat-number"><?= htmlspecialchars($data->jumlah_mahasiswa) ?>+</span>
                             <span class="stat-label">Mahasiswa</span>
                         </div>
                     </div>
@@ -76,7 +88,7 @@
                 <a href="#" class="btn-garis">Kenali Lebih Lanjut ➜</a>
             </div>
             <div class="col-gambar">
-                <img src="<?= $_ENV['BASE_URL'] ?>/assets/image/fakultas/02-mahasiswa-kolaborasi.jpg" alt="mahasiswa">
+                <img src="<?= $_ENV['BASE_URL'] ?>/assets/image/fakultas/mahasiswa-mengobrol.jpg" alt="mahasiswa">
             </div>
         </div>
     </section>
@@ -96,7 +108,7 @@
 
                 <div class="col-card card-1">
                     <div class="card-gambar">
-                        <img src="<?= $_ENV['BASE_URL'] ?>/assets/image/fakultas/03-fakultas-teknologi-informasi.jpg" alt="image">
+                        <img src="<?= $_ENV['BASE_URL'] ?>/assets/image/fakultas/teknologi.jpg" alt="image">
                         <span class="nomor">01</span>
                     </div>
                     <div class="card-isi">
@@ -109,7 +121,7 @@
 
                 <div class="col-card card-2">
                     <div class="card-gambar">
-                        <img src="<?= $_ENV['BASE_URL'] ?>/assets/image/fakultas/04-fakultas-ekonomi-bisnis.jpg" alt="image">
+                        <img src="<?= $_ENV['BASE_URL'] ?>/assets/image/fakultas/mahasiswa-ekonomi.jpg" alt="image">
                         <span class="nomor">02</span>
                     </div>
                     <div class="card-isi">
@@ -122,7 +134,7 @@
 
                 <div class="col-card card-3">
                     <div class="card-gambar">
-                        <img src="<?= $_ENV['BASE_URL'] ?>/assets/image/fakultas/05-fakultas-teknik.jpg" alt="image">
+                        <img src="<?= $_ENV['BASE_URL'] ?>/assets/image/fakultas/teknik.jpg" alt="image">
                         <span class="nomor">03</span>
                     </div>
                     <div class="card-isi">
@@ -135,7 +147,7 @@
 
                 <div class="col-card card-4">
                     <div class="card-gambar">
-                        <img src="<?= $_ENV['BASE_URL'] ?>/assets/image/fakultas/06-fakultas-ilmu-komunikasi.jpg" alt="image">
+                        <img src="<?= $_ENV['BASE_URL'] ?>/assets/image/fakultas/ilkom.jpg" alt="image">
                         <span class="nomor">04</span>
                     </div>
                     <div class="card-isi">
@@ -155,7 +167,7 @@
     <section class="kehidupan">
         <div class="kehidupan-container">
             <div class="col-gambar">
-                <img src="<?= $_ENV['BASE_URL'] ?>/assets/image/fakultas/07-kehidupan-akademik.jpg" alt="kehidupan kampus">
+                <img src="<?= $_ENV['BASE_URL'] ?>/assets/image/fakultas/kehidupan-akademik.jpg" alt="kehidupan kampus">
             </div>
             <div class="col-teks">
                 <span class="label">KEHIDUPAN AKADEMIK</span>

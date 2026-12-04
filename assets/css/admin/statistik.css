@@ -1,0 +1,182 @@
+@import url('https://fonts.googleapis.com/css?family=Poppins');
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,800;1,800&display=swap');
+
+/* Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: #F8FAFC;
+}
+
+.statistik {
+    background-color: #FFF;
+    margin: 50px;
+    border-radius: 20px;
+}
+
+.container {
+    display: flex;
+    flex-direction: column;
+    max-width: 1200px;
+    margin: 50px;
+    padding: 25px 0;
+    row-gap: 50px;
+}
+
+.judul {
+    display: flex;
+}
+
+.back {
+    display: flex;
+    flex: auto;
+    justify-content: end;
+}
+
+.judul .col a{
+    display: block;
+    justify-self: end;
+    font-size: large;
+    text-decoration: none;
+}
+
+.judul a span {
+    margin-right: 5px;
+    font-size: x-large;
+    font-weight: bold;
+}
+
+.judul h1 {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 36px;
+    font-weight: bold;
+    color: rgb(30, 30, 122);
+}
+
+/* Pesan berhasil */
+.pesan p {
+    padding: 14px 20px;
+    font-size: 14px;
+    color: #166534;
+    background-color: #DCFCE7;
+    border-radius: 10px;
+}
+
+/* Form tambah data */
+.tambah-data {
+    display: grid;
+    grid-template-rows: 1fr;
+}
+
+.tambah-data form {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    align-items: end;
+    gap: 20px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    row-gap: 8px;
+}
+
+.form-group label {
+    font-size: 14px;
+    font-weight: bold;
+    color: rgb(30, 30, 122);
+}
+
+.form-group input {
+    padding: 12px 14px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 14px;
+    border: 1px solid #CBD5E1;
+    border-radius: 10px;
+    background-color: #F8FAFC;
+    outline: none;
+}
+
+.form-group input:focus {
+    border-color: rgb(30, 30, 122);
+    background-color: #FFF;
+}
+
+.tambah-data button {
+    grid-column: 1 / -1;
+    justify-self: start;
+    padding: 12px 40px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 14px;
+    font-weight: bold;
+    color: #FFF;
+    background-color: rgb(30, 30, 122);
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.tambah-data button:hover {
+    background-color: rgb(20, 20, 90);
+}
+
+/* Tabel data */
+.data-statistik {
+    overflow-x: auto;
+}
+
+.data-statistik table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+}
+
+.data-statistik th {
+    padding: 14px;
+    text-align: left;
+    color: #FFF;
+    background-color: rgb(30, 30, 122);
+}
+
+.data-statistik th:first-child {
+    border-top-left-radius: 10px;
+}
+
+.data-statistik th:last-child {
+    border-top-right-radius: 10px;
+}
+
+.data-statistik td {
+    padding: 14px;
+    border-bottom: 1px solid #E2E8F0;
+}
+
+.data-statistik tbody tr:hover {
+    background-color: #F8FAFC;
+}
+
+.data-statistik .kosong {
+    text-align: center;
+    color: #64748B;
+}
+
+.tombol-hapus {
+    padding: 8px 16px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 13px;
+    color: #FFF;
+    background-color: #DC2626;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.tombol-hapus:hover {
+    background-color: #B91C1C;
+}
